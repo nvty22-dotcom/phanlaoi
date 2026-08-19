@@ -1,2 +1,21 @@
 https://script.google.com/macros/s/AKfycbxZ8FAOKpYPJeKTRX4TzoQWMY-z1kAFWQW1gkyRR0Bu2QvElD1dn9mGx5bwvCOBovtg5w/exec
 https://github.com/nvty22-dotcom/phanlaoi.git
+bài làm.
+lấy code script của goofle sheet
+
+Câu lệnh: Đây là link scrips, hãy thêm vào code để tích hợp cơ sở dữ liệu cho tôi:
+https://script.google.com/macros/s/AKfycbxXCaIDyK2kbmWkqfCKxiHzkf7LWRE7UTDrh78kkfHKFXPXjsDwY4ud8bLSAURHhLDngw/exec
+dán vào agnes
+------------------------------------------------------------------------------------------------
+
+Quay lại Agnes và nhập câu lệnh:(khi đã có link trên gthub)
+
+Đưa toàn bộ source code của tôi lên github
+ (chỉ cần đưa những folder/files cần thiết cho dự án để đảm báo dự án chạy tốt): 
+https://github.com/qualaduoc/phong-chong-duoi-nuoc
+
+-------------------------------------------------------------------------------------------------
+Nếu AI Agnes yêu cầu mọi người tự cài đặt thì mọi người gõ câu lệnh:
+
+`Tự động cài đặt mọi phần bổ sung trên máy, đảm bảo sử dụng tốt việc đưa mã nguồn lên Github`
+---------------------------------------------------------------------------------------------------
