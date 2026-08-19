@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧪 Test Google Sheet Connection - Bé Phân Loại Rác</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+  .card{background:#1e293b;border-radius:20px;padding:2rem;max-width:700px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid #334155}
+  h1{font-size:1.4rem;color:#38bdf8;margin-bottom:.5rem}
+  p.sub{color:#94a3b8;font-size:.85rem;margin-bottom:1.5rem}
+  label{display:block;font-size:.8rem;color:#94a3b8;margin-bottom:.3rem;font-weight:600}
+  input{width:100%;padding:.7rem 1rem;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#e2e8f0;font-size:.9rem;margin-bottom:1rem;outline:none}
+  input:focus{border-color:#38bdf8}
+  .btn-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  button{padding:.6rem 1.2rem;border-radius:10px;border:none;cursor:pointer;font-weight:700;font-size:.8rem;transition:all .2s}
+  .btn-test{background:#0284c7;color:#fff}
+  .btn-fetch{background:#10b981;color:#fff}
+  .btn-push{background:#f59e0b;color:#fff}
+  .btn-clear{background:#ef4444;color:#fff}
+  button:hover{opacity:.85;transform:translateY(-1px)}
+  button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  pre{background:#0f172a;border-radius:12px;padding:1rem;font-size:.75rem;color:#94a3b8;max-height:300px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;border:1px solid #334155}
+  .status{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:20px;font-size:.75rem;font-weight:700;margin-bottom:1rem}
+  .status.ok{background:rgba(16,185,129,.15);color:#34d399}
+  .status.err{background:rgba(239,68,68,.15);color:#f87171}
+  .status.idle{background:rgba(100,116,139,.15);color:#94a3b8}
+  .note{background:rgba(56,189,248,.08);border-left:3px solid #38bdf8;padding:.8rem 1rem;border-radius:0 10px 10px 0;font-size:.78rem;color:#94a3b8;margin-bottom:1.5rem;line-height:1.6}
+  .note strong{color:#38bdf8}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🧪 Test Google Sheet Connection</h1>
+  <p class="sub">Bé Phân Loại Rác — Kiểm tra kết nối Backend</p>
+  
+  <div class="note">
+    <strong>📌 Hướng dẫn sửa lỗi "Cannot read properties of undefined":</strong><br>
+    1. Copy code trong file <code>backend/Code_v2.gs</code><br>
+    2. Vào Google Sheets → Extensions → Apps Script<br>
+    3. Xóa code cũ, paste code mới vào <code>Code.gs</code><br>
+    4. <strong>Deploy → New deployment → Type: Web app</strong><br>
+    5. Execute as: <strong>Me</strong> | Who has access: <strong>Anyone</strong><br>
+    6. Copy URL Web App → dán vào ô bên dưới
+  </div>
+
+  <label>🔗 Web App URL (Google Apps Script)</label>
+  <input type="url" id="urlInput" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+  
+  <div class="btn-row">
+    <button class="btn-test" onclick="runTest()">🧪 Kiểm Tra Kết Nối</button>
+    <button class="btn-fetch" onclick="runFetch()">📥 Tải Dữ Liệu</button>
+    <button class="btn-push" onclick="runPush()">📤 Đẩy Dữ Liệu Mẫu</button>
+    <button class="btn-clear" onclick="runClear()">🗑️ Xóa Điểm</button>
+  </div>
+  
+  <div id="statusBox" class="status idle">⏸ Chưa kết nối</div>
+  <pre id="output">Kết quả sẽ hiện ở đây...</pre>
+</div>
+
+<script>
+const DEFAULT_URL = '';
+
+function setStatus(type, msg) {
+  const box = document.getElementById('statusBox');
+  box.className = 'status ' + type;
+  box.textContent = (type==='ok'?'✅ ':type==='err'?'❌ ':'⏸ ') + msg;
+}
+
+async function runTest() {
+  const url = document.getElementById('urlInput').value.trim();
+  if(!url){setStatus('err','Vui lòng nhập URL!');return;}
+  setStatus('idle','Đang kiểm tra...');
+  document.getElementById('output').textContent = '⏳ Đang gọi API...';
+  try {
+    const resp = await fetch(url + '?action=test', {mode:'no-cors'});
+    // no-cors không cho đọc response, nhưng nếu không lỗi thì OK
+    setStatus('ok','Kết nối thành công! (no-cors mode)');
+    document.getElementById('output').textContent = 
+      '✅ Web App đang hoạt động!\n\n' +
+      'URL: ' + url + '\n\n' +
+      'Lưu ý: Vì security policy của browser, test với mode:no-cors\n' +
+      'không thể đọc được response detail.\n\n' +
+      'Hãy thử mở trực tiếp URL trên trình duyệt để xem kết quả JSON:';
+  } catch(err) {
+    setStatus('err','Lỗi kết nối: ' + err.message);
+    document.getElementById('output').textContent = '❌ Không thể kết nối đến Web App.\n\n' +
+      'Kiểm tra:\n' +
+      '1. URL có đúng không?\n' +
+      '2. Đã deploy đúng chưa?\n' +
+      '3. Access đã set "Anyone" chưa?';
+  }
+}
+
+async function runFetch() {
+  const url = document.getElementById('urlInput').value.trim();
+  if(!url){setStatus('err','Vui lòng nhập URL!');return;}
+  setStatus('idle','Đang tải...');
+  try {
+    // Thử với GET không no-cors
+    const resp = await fetch(url + '?action=getData');
+    const data = await resp.json();
+    setStatus('ok','Đã tải ' + (data.questions?.length||0) + ' câu hỏi, ' + (data.students?.length||0) + ' học sinh');
+    document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+  } catch(err) {
+    setStatus('err','Fetch lỗi: ' + err.message);
+    document.getElementById('output').textContent = 'Lỗi: ' + err.message + '\n\n' +
+      'Có thể do CORS hoặc URL chưa đúng.\n' +
+      'Hãy đảm bảo đã set "Who has access: Anyone" khi deploy.';
+  }
+}
+
+async function runPush() {
+  const url = document.getElementById('urlInput').value.trim();
+  if(!url){setStatus('err','Vui lòng nhập URL!');return;}
+  setStatus('idle','Đang đẩy...');
+  const sample = {
+    action: 'saveScore',
+    name: 'Test Bé',
+    avatar: '🐻',
+    stars: 5,
+    score: 85,
+    combo: 3,
+    total: 5,
+    correct: 5,
+    wrong: 0,
+    time: 45,
+    topic: 'Bé Phân Loại Rác',
+    date: new Date().toLocaleString('vi-VN')
+  };
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(sample),
+      mode: 'no-cors'
+    });
+    setStatus('ok','Đã đẩy điểm test! (no-cors)');
+    document.getElementById('output').textContent = 
+      '✅ Đã gửi request POST đến Web App.\n\n' +
+      'Dữ liệu gửi đi:\n' + JSON.stringify(sample, null, 2) + '\n\n' +
+      '📌 Kiểm tra Google Sheet tab "Lich_Su_Diem" để xác nhận.\n' +
+      '(no-cors mode không trả về response body)';
+  } catch(err) {
+    setStatus('err','Lỗi: ' + err.message);
+  }
+}
+
+async function runClear() {
+  const url = document.getElementById('urlInput').value.trim();
+  if(!url){setStatus('err','Vui lòng nhập URL!');return;}
+  if(!confirm('Xóa TẤT CẢ điểm số trên Google Sheet?')) return;
+  setStatus('idle','Đang xóa...');
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action: 'clearScores'}),
+      mode: 'no-cors'
+    });
+    setStatus('ok','Đã gửi yêu cầu xóa điểm!');
+    document.getElementById('output').textContent = 
+      '✅ Đã gửi yêu cầu xóa điểm.\n\n' +
+      'Mở Google Sheet tab "Lich_Su_Diem" để xác nhận.\n' +
+      '(header vẫn được giữ nguyên)';
+  } catch(err) {
+    setStatus('err','Lỗi: ' + err.message);
+  }
+}
+
+// Load URL từ localStorage nếu có
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('plr_gs_url');
+  if(saved) document.getElementById('urlInput').value = saved;
+  
+  document.getElementById('urlInput').addEventListener('change', (e) => {
+    localStorage.setItem('plr_gs_url', e.target.value.trim());
+  });
+});
+</script>
+</body>
+</html>

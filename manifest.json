@@ -1,0 +1,26 @@
+{
+  "name": "Bé Phân Loại Rác - Giáo Dục Môi Trường",
+  "short_name": "Phân Loại Rác",
+  "description": "Trò chơi giáo dục mầm non - Hướng dẫn bé phân loại rác bảo vệ môi trường xanh sạch đẹp",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#0284C7",
+  "background_color": "#F0F9FF",
+  "categories": ["education", "kids"],
+  "lang": "vi",
+  "dir": "ltr",
+  "icons": [
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>", "sizes": "72x72", "type": "image/svg+xml" },
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>", "sizes": "96x96", "type": "image/svg+xml" },
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>", "sizes": "128x128", "type": "image/svg+xml" },
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>", "sizes": "144x144", "type": "image/svg+xml" },
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>", "sizes": "384x384", "type": "image/svg+xml" },
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>", "sizes": "512x512", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Bắt Đầu Chơi", "url": "./games/04_mn_phan_loai_rac/game_01_Bat_dau.html", "description": "Vào trò chơi phân loại rác" }
+  ]
+}

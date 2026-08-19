@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0284C7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Bé Phân Loại Rác - Trò Chơi Giáo Dục Môi Trường Mầm Non</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ---- RESET & DESIGN TOKENS ---- */
+*, *::before, *::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#0284C7;--primary-light:#38BDF8;--primary-dark:#0369A1;
+  --accent:#F59E0B;--accent-light:#FBBF24;--accent-dark:#D97706;
+  --success:#10B981;--success-dark:#059669;
+  --danger:#EF4444;--danger-dark:#DC2626;--warning:#F97316;
+  --bg-start:#F0F9FF;--bg-mid:#FEF9C3;--bg-end:#F0FDF4;
+  --glass:rgba(255,255,255,.72);--glass-border:rgba(255,255,255,.50);
+  --glass-strong:rgba(255,255,255,.88);
+  --text-dark:#0F172A;--text-mid:#334155;--text-light:#64748B;
+  --shadow-tactile:0 8px 0 var(--primary-dark),0 16px 30px rgba(2,132,199,.13);
+  --radius-lg:28px;--radius-md:18px;--radius-sm:12px;--radius-pill:999px;
+  --font:'Nunito',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:linear-gradient(160deg,var(--bg-start) 0%,var(--bg-mid) 35%,#FDF2F8 70%,var(--bg-end) 100%);min-height:100vh;color:var(--text-dark);overflow-x:hidden;line-height:1.5}
+
+/* ---- WAVE BACKGROUND ---- */
+.wave-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.wave{position:absolute;bottom:0;width:200%;height:180px;background:radial-gradient(ellipse at center,rgba(2,132,199,.22) 0%,transparent 70%);animation:waveDrift 8s ease-in-out infinite alternate}
+.wave:nth-child(2){animation-delay:-3s;height:140px;bottom:12px;background:radial-gradient(ellipse at center,rgba(245,158,11,.16) 0%,transparent 70%)}
+.wave:nth-child(3){animation-delay:-5s;height:110px;bottom:22px;background:radial-gradient(ellipse at center,rgba(16,185,129,.12) 0%,transparent 70%)}
+@keyframes waveDrift{0%{transform:translateX(-12%)}100%{transform:translateX(12%)}}
+
+/* ---- FLOATING ICONS ---- */
+.float-icons{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.float-icon{position:absolute;font-size:clamp(1.5rem,4vw,2.8rem);opacity:.18;animation:floatIcon 5s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-25px) rotate(8deg)}}
+
+/* ---- MAIN LAYOUT ---- */
+.main-wrapper{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:clamp(1.2rem,3vw,2.5rem)}
+
+/* ---- HERO CARD ---- */
+.hero-card{background:var(--glass-strong);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:clamp(1.8rem,5vw,3.5rem);text-align:center;margin-bottom:clamp(1.5rem,4vw,2.5rem);box-shadow:0 12px 40px rgba(2,132,199,.12),0 4px 0 rgba(2,132,199,.08)}
+.hero-icon{font-size:clamp(3.5rem,10vw,6rem);display:block;margin-bottom:.4rem;animation:heroFloat 3.5s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-12px) rotate(3deg)}75%{transform:translateY(-6px) rotate(-3deg)}}
+.hero-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;color:var(--primary);margin-bottom:.3rem;text-shadow:0 2px 10px rgba(2,132,199,.18)}
+.hero-subtitle{font-size:clamp(.9rem,2vw,1.2rem);font-weight:800;color:var(--text-mid);margin-bottom:1.5rem}
+.hero-desc{font-size:clamp(.8rem,1.6vw,1rem);color:var(--text-light);font-weight:700;max-width:600px;margin:0 auto 1.8rem;line-height:1.6}
+
+/* ---- BADGES ---- */
+.badges-row{display:flex;justify-content:center;gap:clamp(.5rem,1.5vw,.9rem);flex-wrap:wrap;margin-bottom:2rem}
+.badge{display:inline-flex;align-items:center;gap:.35rem;background:linear-gradient(135deg,#E0F2FE,#BAE6FD);color:var(--primary-dark);font-size:clamp(.68rem,1.3vw,.85rem);font-weight:800;padding:6px 14px;border-radius:var(--radius-pill);border:1.5px solid rgba(2,132,199,.25)}
+.badge.accent{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#92400E;border-color:rgba(245,158,11,.3)}
+.badge.success{background:linear-gradient(135deg,#D1FAE5,#A7F3D0);color:#065F46;border-color:rgba(16,185,129,.3)}
+
+/* ---- BUTTONS ---- */
+.btn-start{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-family:var(--font);font-size:clamp(1rem,2.5vw,1.3rem);font-weight:900;padding:clamp(.8rem,2vw,1rem) clamp(2rem,4vw,3rem);border-radius:var(--radius-pill);border:none;cursor:pointer;box-shadow:0 6px 0 #B45309,0 12px 30px rgba(245,158,11,.35);transition:all .2s cubic-bezier(.4,0,.2,1);text-decoration:none}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 9px 0 #B45309,0 16px 35px rgba(245,158,11,.4)}
+.btn-start:active{transform:translateY(4px);box-shadow:0 2px 0 #B45309,0 6px 15px rgba(245,158,11,.2)}
+
+.btn-secondary{display:inline-flex;align-items:center;gap:.4rem;background:var(--glass);backdrop-filter:blur(8px);color:var(--primary);font-family:var(--font);font-size:clamp(.8rem,1.6vw,.95rem);font-weight:800;padding:.6rem 1.4rem;border-radius:var(--radius-pill);border:2px solid rgba(2,132,199,.3);cursor:pointer;box-shadow:0 4px 0 rgba(2,132,199,.15),0 6px 15px rgba(2,132,199,.08);transition:all .2s cubic-bezier(.4,0,.2,1);text-decoration:none;margin-left:.8rem}
+.btn-secondary:hover{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 6px 0 rgba(2,132,199,.15),0 10px 20px rgba(2,132,199,.12)}
+.btn-secondary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(2,132,199,.15),0 3px 8px rgba(2,132,199,.05)}
+
+/* ---- FEATURES GRID ---- */
+.features-title{font-size:clamp(1.1rem,2.5vw,1.5rem);font-weight:900;color:var(--primary);text-align:center;margin-bottom:1.2rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:clamp(.8rem,2vw,1.2rem)}
+.feature-card{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:var(--radius-md);padding:clamp(1rem,2.5vw,1.6rem);text-align:center;transition:all .3s ease;box-shadow:0 4px 0 rgba(2,132,199,.08)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 8px 0 rgba(2,132,199,.08),0 12px 25px rgba(2,132,199,.12)}
+.feature-icon{font-size:clamp(2rem,5vw,2.8rem);display:block;margin-bottom:.4rem}
+.feature-name{font-size:clamp(.85rem,1.8vw,1rem);font-weight:900;color:var(--text-dark);margin-bottom:.2rem}
+.feature-desc{font-size:clamp(.7rem,1.3vw,.82rem);color:var(--text-light);font-weight:700}
+
+/* ---- BACK BUTTON ---- */
+.back-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--primary);font-weight:800;font-size:.9rem;text-decoration:none;margin-bottom:1.5rem;transition:color .2s}
+.back-link:hover{color:var(--primary-dark)}
+
+/* ---- FOOTER ---- */
+.footer-note{text-align:center;margin-top:2rem;font-size:.75rem;color:var(--text-light);font-weight:700}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:640px){.btn-secondary{margin-left:0;margin-top:.8rem}.hero-card{padding:1.5rem}}
+@media(min-width:1280px){.main-wrapper{max-width:1100px}}
+</style>
+</head>
+<body>
+<div class="wave-bg" aria-hidden="true">
+<div class="wave"></div><div class="wave"></div><div class="wave"></div>
+</div>
+<div class="float-icons" aria-hidden="true">
+<span class="float-icon" style="top:8%;left:5%;animation-delay:0s">🌍</span>
+<span class="float-icon" style="top:15%;right:8%;animation-delay:.7s">♻️</span>
+<span class="float-icon" style="bottom:22%;left:10%;animation-delay:1.4s">🌱</span>
+<span class="float-icon" style="top:45%;right:4%;animation-delay:2.1s">🗑️</span>
+<span class="float-icon" style="bottom:10%;right:15%;animation-delay:.3s">🌿</span>
+<span class="float-icon" style="top:70%;left:3%;animation-delay:1.8s">💧</span>
+<span class="float-icon" style="top:30%;left:15%;animation-delay:2.5s">🌸</span>
+</div>
+
+<div class="main-wrapper">
+<a class="back-link" href="../index.html">← Quay lại thư viện trò chơi</a>
+
+<div class="hero-card">
+<span class="hero-icon" aria-hidden="true">♻️</span>
+<h1 class="hero-title">Bé Phân Loại Rác</h1>
+<p class="hero-subtitle">🌍 Hãy cùng Bé bảo vệ môi trường xanh sạch đẹp nào!</p>
+<p class="hero-desc">Bé ơi! Hãy học cách phân loại rác đúng cách. Rác hữu cơ, rác tái chế, rác thải — mỗi thứ một chỗ nhé! Trả lời đúng 5 câu hỏi để tích điểm sao và leo lên bục vinh danh nào!</p>
+<div class="badges-row">
+<span class="badge">👶 Mầm non 4–6 tuổi</span>
+<span class="badge accent">📝 5 câu hỏi</span>
+<span class="badge success">⭐ Tích sao & bảng xếp hạng</span>
+</div>
+<div>
+<a class="btn-start" href="game_01_Bat_dau.html">🚀 Bắt Đầu Chơi Ngay</a>
+<a class="btn-secondary" href="https://zalo.me/0344724034" target="_blank" rel="noopener">💬 Cần hỗ trợ?</a>
+</div>
+</div>
+
+<h2 class="features-title">✨ Điểm nổi bật của trò chơi</h2>
+<div class="features-grid">
+<div class="feature-card">
+<span class="feature-icon" aria-hidden="true">🖼️</span>
+<div class="feature-name">Hình ảnh sinh động</div>
+<div class="feature-desc">Ảnh minh họa đẹp mắt giúp bé dễ hiểu</div>
+</div>
+<div class="feature-card">
+<span class="feature-icon" aria-hidden="true">🔊</span>
+<div class="feature-name">Âm thanh & Đọc giọng nói</div>
+<div class="feature-desc">TTS tiếng Việt đọc câu hỏi cho bé nghe</div>
+</div>
+<div class="feature-card">
+<span class="feature-icon" aria-hidden="true">⏱️</span>
+<div class="feature-name">Đếm ngược thách thức</div>
+<div class="feature-desc">Bé càng nhanh điểm càng cao!</div>
+</div>
+<div class="feature-card">
+<span class="feature-icon" aria-hidden="true">🔥</span>
+<div class="feature-name">Combo streaks</div>
+<div class="feature-desc">Trả lời đúng liên tiếp được bonus đặc biệt</div>
+</div>
+<div class="feature-card">
+<span class="feature-icon" aria-hidden="true">🏆</span>
+<div class="feature-name">Bảng xếp hạng 3D</div>
+<div class="feature-desc">So tài với bạn bè trên bục vinh danh</div>
+</div>
+<div class="feature-card">
+<span class="feature-icon" aria-hidden="true">📴</span>
+<div class="feature-name">Chơi ngoại tuyến</div>
+<div class="feature-desc">PWA lưu cache, chơi được khi không có mạng</div>
+</div>
+</div>
+
+<p class="footer-note">🌍 Bé Phân Loại Rác — Giáo dục môi trường cho trẻ mầm non | Thiết kế chuẩn WCAG AAA</p>
+</div>
+</body>
+</html>
